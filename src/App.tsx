@@ -2,8 +2,8 @@ import { lazy, Suspense } from 'react';
 import { Link, Route, Routes, useLocation } from 'react-router-dom';
 import FehlerGrenze from './komponenten/FehlerGrenze.tsx';
 import Ladeanimation from './komponenten/Ladeanimation.tsx';
-import NachObenScrollen from './komponenten/NachObenScrollen.tsx';
 import Navigation from './komponenten/Navigation.tsx';
+import Seitenwechsel from './komponenten/Seitenwechsel.tsx';
 import Startseite from './seiten/Startseite.tsx';
 
 // Code Splitting: Diese Seiten werden erst geladen, wenn sie zum ersten Mal geöffnet werden.
@@ -19,7 +19,7 @@ function App(): React.JSX.Element {
 
   return (
     <>
-      <NachObenScrollen />
+      <Seitenwechsel />
       <a className="skip-link" href="#inhalt">
         Zum Hauptinhalt springen
       </a>
@@ -31,7 +31,8 @@ function App(): React.JSX.Element {
         <Navigation />
       </header>
 
-      <main id="inhalt">
+      {/* tabIndex -1: per Skip-Link und Seitenwechsel fokussierbar, aber kein eigener Tab-Schritt */}
+      <main id="inhalt" tabIndex={-1}>
         {/* key: Nach einem Fehler startet die nächste Seite wieder ohne Fehlermeldung */}
         <FehlerGrenze key={pathname}>
           {/* Suspense zeigt die Ladeanimation, bis der Code der Seite angekommen ist */}
@@ -51,7 +52,7 @@ function App(): React.JSX.Element {
 
       <footer className="fussbereich">
         <p>
-          Einsendeaufgabe 2 · Front-End Development (SED502) · Lorenz Siedler und Phillip Münsch
+          Einsendeaufgabe 3 · Front-End Development (SED502) · Lorenz Siedler und Phillip Münsch
         </p>
       </footer>
     </>
