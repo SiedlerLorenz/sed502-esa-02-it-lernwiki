@@ -1,0 +1,17 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "IT-Lernwiki starten",
+      "type": "node-terminal",
+      "request": "launch",
+      "command": "npm run dev -- --strictPort",
+      "serverReadyAction": {
+        "pattern": "ready in",
+        "uriFormat": "http://localhost:5173",
+        "action": "debugWithEdge",
+        "webRoot": "${workspaceFolder}"
+      }
+    }
+  ]
+}
