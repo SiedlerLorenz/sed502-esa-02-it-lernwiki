@@ -25,6 +25,7 @@ body {
   line-height: 1.6;
   color: var(--farbe-text);
   background: var(--farbe-hintergrund);
+  overflow-wrap: break-word; /* lange Wörter und Adressen umbrechen statt die Seite zu verbreitern */
 }
 
 /* Footer bleibt auch bei wenig Inhalt unten */
@@ -94,10 +95,17 @@ select:focus-visible {
 nav ul {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.5rem 1.5rem;
+  gap: 0 1.5rem;
   margin: 0;
   padding: 0;
   list-style: none;
+}
+
+/* Mindestens 44px hoch, damit die Links am Handy gut zu treffen sind */
+nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
 }
 
 /* Aktive Seite in der Navigation hervorheben (Klasse von NavLink) */
@@ -122,9 +130,28 @@ main h2 {
   color: var(--farbe-primaer);
 }
 
+/* Ab mittlerer Breite: Name und Navigation nebeneinander, bündig mit dem Hauptbereich */
+@media (min-width: 40rem) {
+  .kopfbereich {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 2.5rem;
+    align-items: center;
+    padding: 0.75rem max(1rem, calc((100% - 58rem) / 2));
+  }
+
+  .kopfbereich .seitenname {
+    margin: 0;
+  }
+
+  .fussbereich {
+    padding: 1rem max(1rem, calc((100% - 58rem) / 2));
+  }
+}
+
 /* Bereiche als Karten */
 .karte {
-  padding: 1rem 1.25rem;
+  padding: 1rem;
   background: var(--farbe-flaeche);
   border: 1px solid var(--farbe-rand);
   border-radius: var(--radius);
@@ -139,10 +166,14 @@ main h2 {
   gap: 1.5rem;
 }
 
-/* Ab breiten Bildschirmen: Artikel und Kategorien nebeneinander */
+/* Ab breiten Bildschirmen: Kategorien und Artikel nebeneinander */
 @media (min-width: 48rem) {
+  .karte {
+    padding: 1rem 1.25rem;
+  }
+
   .startseite {
-    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
   }
 
   .bereich-suche {
@@ -193,6 +224,12 @@ input[type='search'] {
   color: var(--farbe-primaer);
 }
 
+/* Größere Trefferfläche für den Link zum Artikel */
+.artikel-karte h3 a {
+  display: inline-block;
+  padding: 0.25rem 0;
+}
+
 .artikel-kategorie,
 .artikel-stichwoerter {
   font-size: 0.875rem;
@@ -208,11 +245,6 @@ input[type='search'] {
   margin: 0.5rem 0 0;
 }
 
-.kategorien-liste {
-  margin: 0;
-  padding-left: 1.25rem;
-}
-
 /* Codebeispiele */
 pre {
   margin: 0;
@@ -221,6 +253,12 @@ pre {
   color: #e6edf5;
   background: #0f1b2d;
   border-radius: var(--radius);
+}
+
+/* In den Karten der Startseite bricht Code um, auf der Detailseite bleibt er scrollbar */
+.artikel-karte pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
 }
 
 /* ---------- Lade- und Fehlerzustand ---------- */
@@ -273,6 +311,7 @@ pre {
 
 /* Allgemeiner Button-Stil */
 button {
+  min-height: 2.75rem;
   padding: 0.5rem 1rem;
   font: inherit;
   color: #ffffff;
@@ -311,7 +350,7 @@ button:disabled {
 }
 
 .wikipedia-inhalt > div {
-  flex: 1 1 20rem;
+  flex: 1 1 min(100%, 20rem); /* auf schmalen Bildschirmen nie breiter als die Karte */
 }
 
 .wikipedia-inhalt h3 {
@@ -443,6 +482,9 @@ input[aria-invalid='true'] {
 
 select {
   flex: 1 1 14rem;
+  min-width: 0; /* sonst bestimmt der längste Artikeltitel die Breite und die Seite scrollt seitlich */
+  max-width: 100%;
+  min-height: 2.75rem;
   padding: 0.55rem 0.75rem;
   font: inherit;
   color: var(--farbe-text);
@@ -485,9 +527,9 @@ select[aria-invalid='true'] {
 /* Größere Checkboxen, leichter zu treffen */
 .quiz-frage input[type='checkbox'] {
   flex-shrink: 0;
-  width: 1.15rem;
-  height: 1.15rem;
-  margin-top: 0.25rem;
+  width: 1.5rem; /* 24px: Mindestgröße nach WCAG 2.2 (2.5.8) */
+  height: 1.5rem;
+  margin: 0.05rem 0 0;
 }
 
 /* Beschriftung neben der Checkbox: normal statt fett wie andere Labels */
@@ -528,16 +570,20 @@ select[aria-invalid='true'] {
 
 /* ---------- Kategorie-Filter ---------- */
 
-/* Kategorien als untereinander stehende Filterknöpfe statt Aufzählung */
+/* Kategorien als Filterknöpfe: am Handy nebeneinander mit Umbruch, damit die Artikel nicht weit unten beginnen */
 .bereich-kategorien .kategorien-liste {
-  display: grid;
-  gap: 0.4rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0;
   padding: 0;
   list-style: none;
 }
 
 .kategorie-knopf {
   display: flex;
+  gap: 0.5rem;
+  align-items: center;
   justify-content: space-between;
   width: 100%;
   padding: 0.45rem 0.75rem;
@@ -560,6 +606,13 @@ select[aria-invalid='true'] {
 
 .kategorie-anzahl {
   font-weight: 700;
+}
+
+/* Ab breiten Bildschirmen: Kategorien untereinander in der schmalen Spalte */
+@media (min-width: 48rem) {
+  .bereich-kategorien .kategorien-liste {
+    display: grid;
+  }
 }
 
 /* ---------- KI-Tutor ---------- */
@@ -598,9 +651,9 @@ select[aria-invalid='true'] {
 
 .tutor-niveau input {
   flex-shrink: 0;
-  width: 1.15rem;
-  height: 1.15rem;
-  margin-top: 0.25rem;
+  width: 1.5rem;
+  height: 1.5rem;
+  margin: 0.05rem 0 0;
 }
 
 .tutor-niveau label {

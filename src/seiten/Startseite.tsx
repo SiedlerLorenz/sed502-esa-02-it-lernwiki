@@ -44,6 +44,18 @@ function Startseite(): React.JSX.Element {
         <Suchfeld wert={suchbegriff} onAendern={setSuchbegriff} />
       </section>
 
+      {/* Vor den Artikeln, damit der Filter am Handy ohne langes Scrollen erreichbar ist */}
+      <aside className="karte bereich-kategorien" aria-labelledby="kategorien-titel">
+        <h2 id="kategorien-titel">Kategorien</h2>
+        <p>Zum Filtern eine Kategorie auswählen:</p>
+        <KategorienListe
+          anzahlen={kategorienAnzahlen}
+          gesamt={artikelListe.length}
+          aktiveKategorie={aktiveKategorie}
+          onAuswaehlen={setAktiveKategorie}
+        />
+      </aside>
+
       <section className="karte bereich-artikel" aria-labelledby="artikel-titel">
         <h2 id="artikel-titel">
           {aktiveKategorie === null ? 'Artikel' : `Artikel: ${aktiveKategorie}`}
@@ -59,16 +71,6 @@ function Startseite(): React.JSX.Element {
           ))}
         </ul>
       </section>
-
-      <aside className="karte bereich-kategorien" aria-labelledby="kategorien-titel">
-        <h2 id="kategorien-titel">Kategorien</h2>
-        <p>Zum Filtern eine Kategorie auswählen:</p>
-        <KategorienListe
-          anzahlen={kategorienAnzahlen}
-          aktiveKategorie={aktiveKategorie}
-          onAuswaehlen={setAktiveKategorie}
-        />
-      </aside>
     </div>
   );
 }
