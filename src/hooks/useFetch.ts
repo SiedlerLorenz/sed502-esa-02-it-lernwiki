@@ -25,28 +25,30 @@ function useFetch<T>(url: string | null, optionen?: RequestInit): UseFetchErgebn
       return;
     }
 
-    // Verhindert State-Updates, wenn die Komponente inzwischen verschwunden ist
+    // Beendet die Anfrage im Netzwerk, wenn die Komponente verschwindet
     // oder bereits eine neuere Anfrage gestartet wurde
-    let abgebrochen = false;
+    const controller = new AbortController();
 
     const laden = async (): Promise<void> => {
       setIsLaden(true);
       setFehler(null);
 
       try {
-        const ergebnis = await fetchJSON<T>(url, optionen);
-        if (!abgebrochen) {
-          setDaten(ergebnis);
+        const ergebnis = await fetchJSON<T>(url, { ...optionen, signal: controller.signal });
+        // Kam der Abbruch erst nach der Antwort, wird das veraltete Ergebnis verworfen
+        if (controller.signal.aborted) {
+          return;
         }
+        setDaten(ergebnis);
+        setIsLaden(false);
       } catch (err) {
-        if (!abgebrochen) {
-          setDaten(null);
-          setFehler(err instanceof Error ? err.message : 'Unbekannter Fehler beim Laden.');
+        // Abgebrochen: keine Fehlermeldung, eine neuere Anfrage ist zuständig
+        if (controller.signal.aborted) {
+          return;
         }
-      } finally {
-        if (!abgebrochen) {
-          setIsLaden(false);
-        }
+        setDaten(null);
+        setFehler(err instanceof Error ? err.message : 'Unbekannter Fehler beim Laden.');
+        setIsLaden(false);
       }
     };
 
@@ -54,7 +56,7 @@ function useFetch<T>(url: string | null, optionen?: RequestInit): UseFetchErgebn
 
     // Cleanup: läuft, bevor der Effekt erneut startet oder die Komponente entfernt wird
     return () => {
-      abgebrochen = true;
+      controller.abort();
     };
   }, [url, optionen, versuch]);
 
