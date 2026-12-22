@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { pruefeSuchbegriff, SUCHBEGRIFF_MAX } from '../utils/validierung.ts';
 
 interface RechercheFormularProps {
@@ -10,6 +10,7 @@ interface RechercheFormularProps {
 function RechercheFormular({ startwert, onSuchen }: RechercheFormularProps): React.JSX.Element {
   const [eingabe, setEingabe] = useState<string>(startwert);
   const [fehler, setFehler] = useState<string | null>(null);
+  const feldRef = useRef<HTMLInputElement>(null);
 
   const handleSubmit = (event: React.SubmitEvent<HTMLFormElement>): void => {
     event.preventDefault();
@@ -17,6 +18,8 @@ function RechercheFormular({ startwert, onSuchen }: RechercheFormularProps): Rea
     setFehler(meldung);
     if (meldung === null) {
       onSuchen(eingabe.trim());
+    } else {
+      feldRef.current?.focus(); // zurück ins Feld, damit die Eingabe gleich korrigiert werden kann
     }
   };
 
@@ -34,6 +37,7 @@ function RechercheFormular({ startwert, onSuchen }: RechercheFormularProps): Rea
       <label htmlFor="recherche-feld">Suchbegriff für die Wikipedia</label>
       <p className="formular-zeile">
         <input
+          ref={feldRef}
           type="search"
           id="recherche-feld"
           name="q"

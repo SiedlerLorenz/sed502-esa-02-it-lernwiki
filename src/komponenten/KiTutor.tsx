@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import useKI from '../hooks/useKI.ts';
 import type { Artikel } from '../typen/artikel.ts';
 import type { GeminiEinstellungen } from '../typen/ki.ts';
@@ -34,6 +34,7 @@ function KiTutor({ artikel, wikipediaText }: KiTutorProps): React.JSX.Element {
   const [niveau, setNiveau] = useState<TutorNiveau>('einsteiger');
   const [frage, setFrage] = useState<string>('');
   const [frageFehler, setFrageFehler] = useState<string | null>(null);
+  const frageFeldRef = useRef<HTMLTextAreaElement>(null);
   const [letzteAnfrage, setLetzteAnfrage] = useState<TutorAnfrage | null>(null);
 
   const ki = useKI({ systemPrompt: TUTOR_SYSTEM_PROMPT, einstellungen: TUTOR_EINSTELLUNGEN });
@@ -58,6 +59,7 @@ function KiTutor({ artikel, wikipediaText }: KiTutorProps): React.JSX.Element {
     const meldung = pruefeTutorFrage(frage);
     setFrageFehler(meldung);
     if (meldung !== null) {
+      frageFeldRef.current?.focus(); // zurück ins Feld, damit die Frage gleich korrigiert werden kann
       return;
     }
     anfragen({
@@ -116,6 +118,7 @@ function KiTutor({ artikel, wikipediaText }: KiTutorProps): React.JSX.Element {
       <form className="tutor-frage" onSubmit={handleFrageSenden} noValidate>
         <label htmlFor="tutor-frage-feld">Eigene Frage zu diesem Artikel</label>
         <textarea
+          ref={frageFeldRef}
           id="tutor-frage-feld"
           rows={3}
           maxLength={TUTOR_FRAGE_MAX}

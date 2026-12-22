@@ -40,12 +40,19 @@ a {
 }
 
 /* Gut sichtbarer Fokus für die Bedienung per Tastatur */
-a:focus-visible,
-button:focus-visible,
-input:focus-visible,
-select:focus-visible {
+:focus-visible {
   outline: 3px solid var(--farbe-fokus);
   outline-offset: 2px;
+}
+
+/* Auf dem dunklen Kopfbereich hätte Orange nur einen Kontrast von rund 2:1, gefordert sind 3:1 */
+.kopfbereich :focus-visible {
+  outline-color: #ffffff;
+}
+
+/* Der Hauptbereich erhält den Fokus nur per Programm, ein Rahmen um die ganze Seite wäre störend */
+main:focus-visible {
+  outline: none;
 }
 
 /* Skip-Link: nur sichtbar, wenn er per Tastatur fokussiert wird */
@@ -332,6 +339,12 @@ button:disabled {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: 1.5rem;
+}
+
+/* Alleinstehende Links: größere Trefferfläche */
+.einzel-link {
+  display: inline-block;
+  padding: 0.25rem 0;
 }
 
 /* Bild und Text der Wikipedia-Zusammenfassung: untereinander, ab 40rem nebeneinander */
@@ -681,11 +694,6 @@ textarea {
   border: 2px solid var(--farbe-text-gedaempft);
   border-radius: var(--radius);
   resize: vertical;
-}
-
-textarea:focus-visible {
-  outline: 3px solid var(--farbe-fokus);
-  outline-offset: 2px;
 }
 
 textarea[aria-invalid='true'] {

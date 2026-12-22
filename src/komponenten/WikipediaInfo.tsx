@@ -44,7 +44,12 @@ function WikipediaInfo({ wikipedia }: WikipediaInfoProps): React.JSX.Element {
           </div>
         </div>
         <p className="wikipedia-quelle">
-          <a href={daten.content_urls.desktop.page} target="_blank" rel="noopener noreferrer">
+          <a
+            className="einzel-link"
+            href={daten.content_urls.desktop.page}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
             Vollständigen Artikel auf Wikipedia lesen (öffnet in neuem Tab)
           </a>
           <br />
