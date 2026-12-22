@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import useFetch from '../hooks/useFetch.ts';
+import useSeitentitel from '../hooks/useSeitentitel.ts';
 import useWikipedia from '../hooks/useWikipedia.ts';
 import FehlerMeldung from '../komponenten/FehlerMeldung.tsx';
 import Ladeanimation from '../komponenten/Ladeanimation.tsx';
@@ -17,6 +18,7 @@ function Recherche(): React.JSX.Element {
   // Der Suchbegriff steht in der URL (?q=…): Ergebnisse lassen sich so teilen und der Zurück-Button funktioniert
   const [suchParameter, setSuchParameter] = useSearchParams();
   const suchbegriff = suchParameter.get('q') ?? '';
+  useSeitentitel(suchbegriff === '' ? 'Recherche' : `Recherche: ${suchbegriff}`);
   // Ausgewählter Treffer, ebenfalls in der URL (?auswahl=…)
   const auswahl = suchParameter.get('auswahl');
   const wikipedia = useWikipedia(auswahl);

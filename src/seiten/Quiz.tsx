@@ -1,6 +1,7 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import useKI from '../hooks/useKI.ts';
+import useSeitentitel from '../hooks/useSeitentitel.ts';
 import FehlerMeldung from '../komponenten/FehlerMeldung.tsx';
 import KiAntwort from '../komponenten/KiAntwort.tsx';
 import Ladeanimation from '../komponenten/Ladeanimation.tsx';
@@ -38,6 +39,8 @@ function Quiz(): React.JSX.Element {
   const artikelId = suchParameter.get('artikel') ?? '';
   const artikel = artikelListe.find((eintrag) => String(eintrag.id) === artikelId);
 
+  useSeitentitel(artikel === undefined ? 'Quiz' : `Quiz: ${artikel.titel}`);
+
   const [auswahlFehler, setAuswahlFehler] = useState<string | null>(null);
   // Angekreuzte Antworten: pro Frage eine Liste von Antwort-Indizes
   const [auswahlen, setAuswahlen] = useState<number[][]>([]);
@@ -59,6 +62,25 @@ function Quiz(): React.JSX.Element {
       quizFehler = err instanceof Error ? err.message : 'Die Quizfragen konnten nicht gelesen werden.';
     }
   }
+
+  // Fokusziele: Beim Erstellen und Auswerten verschwindet der gedrückte Knopf oder wird gesperrt.
+  // Ohne neues Ziel müsste man mit der Tastatur wieder am Seitenanfang beginnen.
+  const auswahlFeldRef = useRef<HTMLSelectElement>(null);
+  const fragenTitelRef = useRef<HTMLHeadingElement>(null);
+  const ergebnisRef = useRef<HTMLParagraphElement>(null);
+  const hatFragen = fragen !== null;
+
+  useEffect(() => {
+    if (hatFragen) {
+      fragenTitelRef.current?.focus();
+    }
+  }, [hatFragen]);
+
+  useEffect(() => {
+    if (isAusgewertet) {
+      ergebnisRef.current?.focus();
+    }
+  }, [isAusgewertet]);
 
   // Punkte pro Frage, sobald ausgewertet wurde (sonst null)
   const punkteProFrage =
@@ -85,6 +107,7 @@ function Quiz(): React.JSX.Element {
   const quizErstellen = (): void => {
     if (artikel === undefined) {
       setAuswahlFehler('Bitte zuerst einen Artikel auswählen.');
+      auswahlFeldRef.current?.focus();
       return;
     }
     antwortenZuruecksetzen();
@@ -113,6 +136,11 @@ function Quiz(): React.JSX.Element {
     setIsAusgewertet(true);
   };
 
+  const handleNochmal = (): void => {
+    antwortenZuruecksetzen();
+    fragenTitelRef.current?.focus();
+  };
+
   const handleWarum = (frageIndex: number): void => {
     if (fragen === null || artikel === undefined) {
       return;
@@ -136,6 +164,7 @@ function Quiz(): React.JSX.Element {
           <label htmlFor="quiz-artikel">Artikel</label>
           <p className="formular-zeile">
             <select
+              ref={auswahlFeldRef}
               id="quiz-artikel"
               value={artikel === undefined ? '' : artikelId}
               onChange={handleArtikelWechsel}
@@ -185,7 +214,9 @@ function Quiz(): React.JSX.Element {
 
       {fragen !== null && artikel !== undefined && (
         <section className="karte" aria-labelledby="fragen-titel">
-          <h2 id="fragen-titel">Fragen zu „{artikel.titel}“</h2>
+          <h2 id="fragen-titel" ref={fragenTitelRef} tabIndex={-1}>
+            Fragen zu „{artikel.titel}“
+          </h2>
           <p className="ki-kennzeichnung">KI-generierter Inhalt · kann Fehler enthalten</p>
 
           <form onSubmit={handleAuswerten}>
@@ -229,11 +260,11 @@ function Quiz(): React.JSX.Element {
 
             {isAusgewertet ? (
               <>
-                <p className="quiz-ergebnis" role="status">
+                <p className="quiz-ergebnis" ref={ergebnisRef} tabIndex={-1}>
                   Ergebnis: {gesamtPunkte.toLocaleString('de-AT', { maximumFractionDigits: 1 })} von{' '}
                   {fragen.length} Punkten
                 </p>
-                <button type="button" onClick={antwortenZuruecksetzen}>
+                <button type="button" onClick={handleNochmal}>
                   Nochmal versuchen
                 </button>
               </>

@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import useSeitentitel from '../hooks/useSeitentitel.ts';
 import ArtikelKarte from '../komponenten/ArtikelKarte.tsx';
 import KategorienListe from '../komponenten/KategorienListe.tsx';
 import Suchfeld from '../komponenten/Suchfeld.tsx';
@@ -26,6 +27,7 @@ const kategorienAnzahlen = zaehleKategorien(artikelListe);
 
 // Startseite: Live-Suche über alle Wiki-Artikel, Filter nach Kategorie und Übersicht der Kategorien
 function Startseite(): React.JSX.Element {
+  useSeitentitel('IT-Lernwiki');
   const [suchbegriff, setSuchbegriff] = useState<string>('');
   const [aktiveKategorie, setAktiveKategorie] = useState<Kategorie | null>(null);
 
