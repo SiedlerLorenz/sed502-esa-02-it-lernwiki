@@ -1,7 +1,9 @@
 # IT-Lernwiki
 
-Einsendeaufgabe 2 - Front-End Development (SED502), Gruppenarbeit.
+Einsendeaufgabe 3 (Abschlussprojekt) - Front-End Development (SED502), Gruppenarbeit.
 Gruppe: **Lorenz Siedler** und **Phillip Münsch**
+
+**Live-Version:** TODO: Live-URL nach dem Deployment eintragen
 
 ## Projektbeschreibung
 
@@ -11,6 +13,13 @@ Studierende in den ersten Semestern oder Hobby-Programmierer. Es erklärt Grundb
 Aus dem statischen IT-Wiki der ESA 1 wurde eine React-Anwendung, die das eigene Wiki mit 
 Wikipedia und einer KI verbindet: Zu jedem Artikel werden passende Wikipedia-Informationen geladen,
 ein KI-Tutor erklärt den Stoff auf verschiedenen Niveaus und ein KI-Quiz prüft das Gelernte.
+Für ESA 3 kamen Responsive Design ab 320px, Barrierefreiheit, Code Splitting und die Veröffentlichung dazu.
+
+### Screenshots
+
+| Desktop | Mobil: Startseite | Mobil: Artikel |
+|---|---|---|
+| <img src="docs/screenshots/startseite-desktop.png" alt="Startseite am Desktop: links die Kategorien, rechts die Artikelliste" width="480"> | <img src="docs/screenshots/startseite-mobil.png" alt="Startseite am Handy: Suche, darunter die Kategorien als Filterknöpfe" width="200"> | <img src="docs/screenshots/artikel-mobil.png" alt="Artikel TypeScript am Handy mit Codebeispiel" width="200"> |
 
 ### Funktionen
 
@@ -59,9 +68,40 @@ sobald sie eintreffen, und lassen sich abbrechen. Die Quizfragen selbst liefert 
 werden erst angezeigt, wenn sie vollständig und geprüft sind, da unvollständiges JSON nicht lesbar
 ist. Bis dahin erscheint eine Ladeanzeige.
 
+## Responsive Design und Barrierefreiheit
+
+| Bereich | Umsetzung |
+|---|---|
+| Layout | einspaltig ab 320px ohne horizontales Scrollen, ab 48rem (768px) zweispaltige Startseite |
+| Trefferflächen | Navigation, Knöpfe und Auswahlfelder mindestens 44px hoch, Checkboxen 24px (WCAG 2.2, 2.5.8) |
+| Tastatur | alles per Tab erreichbar, Skip-Link, Fokus-Rahmen mit mindestens 3:1 Kontrast, Codebeispiele mit Pfeiltasten scrollbar |
+| Fokusführung | nach einem Seitenwechsel auf dem neuen Inhalt, im Quiz auf Fragen bzw. Ergebnis, bei ungültiger Eingabe im betroffenen Feld |
+| Screenreader | semantisches HTML, eigener Seitentitel pro Seite, `role="status"` und `role="alert"` für Meldungen, Alternativtexte |
+| Farben | Textkontrast nach WCAG 2.2 AA, Zustände nie nur über Farbe erkennbar |
+| Bewegung | keine Animationen bei `prefers-reduced-motion` |
+
+Geprüft mit axe-core (Regeln WCAG 2.0 bis 2.2 AA) auf allen fünf Seiten bei 320, 768 und 1280px: keine
+Verstöße. Automatische Prüfungen finden nicht alle Probleme, deshalb wurden zusätzlich die Abläufe
+mit der Tastatur getestet.
+
+### Lighthouse
+
+TODO: Screenshot der Lighthouse-Werte (Performance und Accessibility) der Live-URL einfügen
+
+## Codequalität
+
+- **Code Splitting:** Artikel, Recherche, Quiz und 404-Seite werden mit `React.lazy()` erst beim Öffnen
+  geladen. Schlägt das fehl, zeigt `FehlerGrenze` eine Meldung statt einer leeren Seite.
+- **Custom Hooks in mehreren Komponenten:** `useKI` (KI-Tutor, Quiz), `useWikipedia` (Artikel, Recherche),
+  `useSeitentitel` (alle Seiten).
+- **Anfragen abbrechen:** `useFetch` beendet laufende Anfragen beim Seitenwechsel oder bei einer neuen Suche
+  mit einem `AbortController`.
+- **Fehlermeldungen:** Statuscodes und technische Fehler werden in `utils/fetchJSON.ts` und
+  `utils/kiFehler.ts` in verständliche Sätze übersetzt.
+
 ## Installation und Start
 
-Voraussetzung: [Node.js](https://nodejs.org/) (LTS, getestet mit 26.13).
+Voraussetzung: [Node.js](https://nodejs.org/) (LTS, getestet mit 26.15).
 
 ```bash
 git clone https://github.com/SiedlerLorenz/sed502-esa-02-it-lernwiki.git
@@ -98,6 +138,9 @@ npm run preview  # gebauten Stand lokal ansehen (Proxy für die KI ist aktiv)
 npm run lint     # Code mit oxlint prüfen
 ```
 
+In VS Code startet F5 den Entwicklungsserver und öffnet die App in Edge mit Debugger. Die empfohlenen
+Erweiterungen und Einstellungen liegen in `.vscode/`.
+
 Hinweis: Der Proxy `/api/ki` läuft nur mit `npm run dev` und `npm run preview`. Wird ausschließlich
 der Ordner `dist/` auf einen Webserver gelegt, fehlt er und die KI-Funktionen antworten nicht. Für die
 Veröffentlichung (ESA 3) übernimmt eine Serverless Function diese Aufgabe unter derselben Adresse.
@@ -108,16 +151,32 @@ Veröffentlichung (ESA 3) übernimmt eine Serverless Function diese Aufgabe unte
 src/
   komponenten/   wiederverwendbare Bausteine (ArtikelKarte, KiAntwort, KiTutor, QuizFrageKarte, …)
   seiten/        eine Komponente pro Route (Startseite, ArtikelDetail, Recherche, Quiz, NichtGefunden)
-  hooks/         Custom Hooks: useFetch, useWikipedia, useKI
+  hooks/         Custom Hooks: useFetch, useWikipedia, useKI, useSeitentitel
   typen/         Interfaces und Union Types (artikel, wikipedia, ki, quiz, tutor)
   daten/         die Wiki-Artikel
   utils/         Logik ohne Oberfläche: Suche, Validierung, fetchJSON, Wikipedia-Adressen, KI-Stream, Prompts, Quiz-Bewertung
   App.tsx        Seitenlayout und Routen
   main.tsx       Einstiegspunkt mit BrowserRouter
+docs/screenshots/ Bilder für diese README
 vite.config.ts   Proxy /api/ki zur Gemini-API
 ```
 
 ## Aufgabenverteilung
+
+### ESA 3
+
+Das Abschlussprojekt haben wir gemeinsam an einem Rechner umgesetzt, direkt auf `main` und mit eigenen Commits
+für jeden Schritt.
+
+| Schritt | Inhalt | Datum |
+|---|---|---|
+| 1 | Code Splitting mit `React.lazy()`, `FehlerGrenze` | 27.12. |
+| 2 | `useFetch` mit `AbortController`, verständliche Meldung bei unlesbaren Antworten | 27.12. |
+| 3 | Responsive Design ab 320px, Kategorien als Filterknöpfe | 27.12. |
+| 4 | Barrierefreiheit: Fokusführung, Seitentitel, Fokus-Rahmen, scrollbare Codebeispiele | 27.12. |
+| 5 | TODO: Serverless Function und Deployment | TODO |
+
+### ESA 2
 
 Die Arbeit wurde in Pakete geteilt. Jedes Paket entstand auf einem eigenen Feature-Branch und wurde
 anschließend mit einem Merge-Commit in `main` übernommen, sodass im Git-Verlauf sichtbar bleibt, wer
@@ -169,3 +228,14 @@ Umgesetzte Maßnahmen:
 | Lorenz | GitHub Copilot | Code-Vervollständigung im Editor | schnelleres Schreiben wiederkehrender Codeteile |
 | Lorenz | Claude Opus 5.5 (Anthropic) | Hilfestellung bei Code, Strukturierung des Projekts und der Arbeitspakete, Problemstellungen, Erklärungen und Fehlersuche; Hilfestellung, Strukturierung und sprachliche Überarbeitung der README | Durch Nachhaken, Nachfragen und Verständnisfragen wurden Probleme schneller gelöst und Sicherheitslücken nicht übersehen. |
 | Phillip | GitHub Copilot | Code-Vervollständigung sowie Hilfestellung bei Code, Strukturierung, Problemstellungen, Erklärungen und Fehlersuche | schnelleres Coden; schnelleres Bugfixing |
+| Lorenz und Phillip | Claude Opus 5.6 (Anthropic) | ESA 3: Analyse des Stands aus ESA 2, Erstellung des Codes für die Schritte 1 bis 4 samt automatischer Tests, Erklärungen dazu, Einrichtung von VS Code, Überarbeitung der README | Gefunden und behoben wurden unter anderem das zu breite Auswahlfeld im Quiz bei 320px, ein zu schwacher Fokus-Rahmen in der Kopfzeile und verlorener Tastaturfokus im Quiz. |
+
+## Persönlicher Rückblick
+
+### Lorenz Siedler
+
+TODO: höchstens 200 Wörter – Was habe ich gelernt? Was würde ich beim nächsten Projekt anders machen?
+
+### Phillip Münsch
+
+TODO: höchstens 200 Wörter – Was habe ich gelernt? Was würde ich beim nächsten Projekt anders machen?
