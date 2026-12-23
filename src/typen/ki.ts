@@ -25,7 +25,7 @@ export interface GeminiEinstellungen {
   };
 }
 
-// Anfrage an /api/ki (wird vom Vite-Proxy an Gemini weitergeleitet)
+// Anfrage an /api/ki (lokal leitet der Vite-Proxy sie an Gemini weiter, online die Serverless Function)
 export interface GeminiAnfrage {
   systemInstruction?: { parts: GeminiTeil[] }; // System-Prompt: Rolle und Regeln für die KI
   contents: GeminiInhalt[];

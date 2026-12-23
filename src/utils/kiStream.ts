@@ -1,7 +1,9 @@
 import type { GeminiAnfrage, GeminiStreamTeil } from '../typen/ki.ts';
+import { istAbbruch } from './fetchJSON.ts';
 import { erstelleKiFehlertext } from './kiFehler.ts';
 
-// Adresse des Vite-Proxys, der die Anfrage mit API-Schlüssel an Gemini weiterleitet
+// Lokal beantwortet der Vite-Proxy diese Adresse, online die Serverless Function api/ki/stream.ts.
+// Beide hängen den API-Schlüssel an und leiten die Anfrage an Gemini weiter.
 const KI_ENDPUNKT = '/api/ki/stream';
 
 // Liest aus einer Stream-Zeile ("data: {...}") den Text und den Abbruchgrund
@@ -39,7 +41,7 @@ export async function streameKiAntwort(
     });
   } catch (err) {
     // Ein Abbruch durch die Nutzerin oder den Nutzer wird unverändert weitergereicht
-    if (err instanceof DOMException && err.name === 'AbortError') {
+    if (istAbbruch(err)) {
       throw err;
     }
     throw new Error('Keine Verbindung zum KI-Dienst. Bitte die Internetverbindung prüfen.');
@@ -61,7 +63,13 @@ export async function streameKiAntwort(
   let grund: string | null = null;
 
   while (true) {
-    const { done, value } = await leser.read();
+    const { done, value } = await leser.read().catch((err: unknown) => {
+      if (istAbbruch(err)) {
+        throw err;
+      }
+      // Verbindung während der Antwort verloren: verständliche Meldung statt "network error"
+      throw new Error('Die Verbindung zur KI wurde unterbrochen. Bitte erneut versuchen.');
+    });
     if (done) {
       break;
     }
