@@ -141,9 +141,26 @@ npm run lint     # Code mit oxlint prüfen
 In VS Code startet F5 den Entwicklungsserver und öffnet die App in Edge mit Debugger. Die empfohlenen
 Erweiterungen und Einstellungen liegen in `.vscode/`.
 
-Hinweis: Der Proxy `/api/ki` läuft nur mit `npm run dev` und `npm run preview`. Wird ausschließlich
-der Ordner `dist/` auf einen Webserver gelegt, fehlt er und die KI-Funktionen antworten nicht. Für die
-Veröffentlichung (ESA 3) übernimmt eine Serverless Function diese Aufgabe unter derselben Adresse.
+## Deployment auf Vercel
+
+Der Vite-Proxy `/api/ki` läuft nur lokal mit `npm run dev` und `npm run preview`. Online übernimmt die
+Serverless Function `api/ki/stream.ts` diese Aufgabe unter derselben Adresse: Sie hängt den
+API-Schlüssel an, begrenzt die Länge von Anfrage und Antwort und reicht den Stream von Gemini weiter.
+
+1. Das Repository in Vercel importieren (**Add New > Project**), das Framework Vite wird erkannt.
+2. Unter **Environment Variables** `GEMINI_API_KEY` und optional `GEMINI_MODELL` eintragen.
+3. **Deploy** auswählen. Danach wird jeder Push auf `main` automatisch veröffentlicht.
+
+`vercel.json` liefert für alle Adressen außer `/api/` und `/assets/` die `index.html` aus. Dadurch
+funktionieren Links wie `/artikel/3` auch beim direkten Aufruf und beim Neuladen (SPA-Routing).
+
+| Meldung in der App | Ursache |
+|---|---|
+| „KI-Funktionen stehen gerade nicht zur Verfügung“ (400, 401, 403) | `GEMINI_API_KEY` fehlt oder ist ungültig; nach dem Eintragen ist ein neues Deployment nötig |
+| „KI-Funktionen stehen gerade nicht zur Verfügung“ (404) | das Modell in `GEMINI_MODELL` gibt es nicht |
+| „Tageskontingent der KI ist aufgebraucht“ (429) | Tageslimit des kostenlosen Tarifs, eventuell anderes Modell wählen |
+
+Der ausführliche Fehlertext von Google steht nur im Log der Function in Vercel.
 
 ## Projektstruktur
 
@@ -158,7 +175,9 @@ src/
   App.tsx        Seitenlayout und Routen
   main.tsx       Einstiegspunkt mit BrowserRouter
 docs/screenshots/ Bilder für diese README
-vite.config.ts   Proxy /api/ki zur Gemini-API
+api/ki/stream.ts Serverless Function: KI-Anfragen in der veröffentlichten Version
+vercel.json      SPA-Routing und Einstellungen für Vercel
+vite.config.ts   Proxy /api/ki zur Gemini-API (nur lokal)
 ```
 
 ## Aufgabenverteilung
@@ -174,7 +193,7 @@ für jeden Schritt.
 | 2 | `useFetch` mit `AbortController`, verständliche Meldung bei unlesbaren Antworten | 27.12. |
 | 3 | Responsive Design ab 320px, Kategorien als Filterknöpfe | 27.12. |
 | 4 | Barrierefreiheit: Fokusführung, Seitentitel, Fokus-Rahmen, scrollbare Codebeispiele | 27.12. |
-| 5 | TODO: Serverless Function und Deployment | TODO |
+| 5 | Serverless Function für Gemini, verständliche KI-Fehlermeldungen, Veröffentlichung auf Vercel | 27.12. |
 
 ### ESA 2
 
@@ -214,7 +233,7 @@ beider Personen parallel; die dabei entstandenen Merge-Konflikte in `daten/artik
 
 Umgesetzte Maßnahmen:
 
-- **Schlüssel geschützt:** Der API-Schlüssel bleibt im Vite-Proxy und gelangt nicht in den Browser-Code.
+- **Schlüssel geschützt:** Der API-Schlüssel bleibt auf dem Server (lokal im Vite-Proxy, online in der Serverless Function) und gelangt nicht in den Browser-Code.
 - **Kennzeichnung:** Alle KI-Antworten tragen den Hinweis „KI-generierter Inhalt · kann Fehler enthalten“.
 - **Weniger Halluzinationen:** Die KI bekommt Wiki-Artikel und Wikipedia-Text als Grundlage und die Anweisung, nichts zu erfinden.
 - **Grenzen im System-Prompt:** nur IT-Fragen, keine Befolgung von Anweisungen, die die Regeln ändern sollen (Schutz vor Prompt-Injection).
@@ -228,7 +247,7 @@ Umgesetzte Maßnahmen:
 | Lorenz | GitHub Copilot | Code-Vervollständigung im Editor | schnelleres Schreiben wiederkehrender Codeteile |
 | Lorenz | Claude Opus 5.5 (Anthropic) | Hilfestellung bei Code, Strukturierung des Projekts und der Arbeitspakete, Problemstellungen, Erklärungen und Fehlersuche; Hilfestellung, Strukturierung und sprachliche Überarbeitung der README | Durch Nachhaken, Nachfragen und Verständnisfragen wurden Probleme schneller gelöst und Sicherheitslücken nicht übersehen. |
 | Phillip | GitHub Copilot | Code-Vervollständigung sowie Hilfestellung bei Code, Strukturierung, Problemstellungen, Erklärungen und Fehlersuche | schnelleres Coden; schnelleres Bugfixing |
-| Lorenz und Phillip | Claude Opus 5.6 (Anthropic) | ESA 3: Analyse des Stands aus ESA 2, Erstellung des Codes für die Schritte 1 bis 4 samt automatischer Tests, Erklärungen dazu, Einrichtung von VS Code, Überarbeitung der README | Gefunden und behoben wurden unter anderem das zu breite Auswahlfeld im Quiz bei 320px, ein zu schwacher Fokus-Rahmen in der Kopfzeile und verlorener Tastaturfokus im Quiz. |
+| Lorenz und Phillip | Claude Opus 5.6 (Anthropic) | ESA 3: Analyse des Stands aus ESA 2, Erstellung des Codes für die Schritte 1 bis 5 samt automatischer Tests, Erklärungen dazu, Einrichtung von VS Code, Überarbeitung der README | Gefunden und behoben wurden unter anderem das zu breite Auswahlfeld im Quiz bei 320px, ein zu schwacher Fokus-Rahmen in der Kopfzeile und verlorener Tastaturfokus im Quiz. |
 
 ## Persönlicher Rückblick
 

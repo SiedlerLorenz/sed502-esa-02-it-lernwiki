@@ -32,3 +32,6 @@ dist-ssr
 
 !.vscode/settings.json
 !.vscode/launch.json
+
+# Lokale Daten der Vercel CLI
+.vercel
