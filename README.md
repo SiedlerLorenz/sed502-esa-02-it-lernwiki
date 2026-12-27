@@ -189,11 +189,11 @@ für jeden Schritt.
 
 | Schritt | Inhalt | Datum |
 |---|---|---|
-| 1 | Code Splitting mit `React.lazy()`, `FehlerGrenze` | 27.12. |
-| 2 | `useFetch` mit `AbortController`, verständliche Meldung bei unlesbaren Antworten | 27.12. |
-| 3 | Responsive Design ab 320px, Kategorien als Filterknöpfe | 27.12. |
-| 4 | Barrierefreiheit: Fokusführung, Seitentitel, Fokus-Rahmen, scrollbare Codebeispiele | 27.12. |
-| 5 | Serverless Function für Gemini, verständliche KI-Fehlermeldungen, Veröffentlichung auf Vercel | 27.12. |
+| 1 | Code Splitting mit `React.lazy()`, `FehlerGrenze` | 22.12. |
+| 2 | `useFetch` mit `AbortController`, verständliche Meldung bei unlesbaren Antworten | 22.12. |
+| 3 | Responsive Design ab 320px, Kategorien als Filterknöpfe | 22.12. |
+| 4 | Barrierefreiheit: Fokusführung, Seitentitel, Fokus-Rahmen, scrollbare Codebeispiele | 22.12. |
+| 5 | Serverless Function für Gemini, verständliche KI-Fehlermeldungen, Veröffentlichung auf Vercel | 23.12. & 27.12. |
 
 ### ESA 2
 
