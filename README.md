@@ -247,7 +247,6 @@ Umgesetzte Maßnahmen:
 | Lorenz | GitHub Copilot | Code-Vervollständigung im Editor | schnelleres Schreiben wiederkehrender Codeteile |
 | Lorenz | Claude Opus 5.5 (Anthropic) | Hilfestellung bei Code, Strukturierung des Projekts und der Arbeitspakete, Problemstellungen, Erklärungen und Fehlersuche; Hilfestellung, Strukturierung und sprachliche Überarbeitung der README | Durch Nachhaken, Nachfragen und Verständnisfragen wurden Probleme schneller gelöst und Sicherheitslücken nicht übersehen. |
 | Phillip | GitHub Copilot | Code-Vervollständigung sowie Hilfestellung bei Code, Strukturierung, Problemstellungen, Erklärungen und Fehlersuche | schnelleres Coden; schnelleres Bugfixing |
-| Lorenz und Phillip | Claude Opus 5.6 (Anthropic) | ESA 3: Analyse des Stands aus ESA 2, Erstellung des Codes für die Schritte 1 bis 5 samt automatischer Tests, Erklärungen dazu, Einrichtung von VS Code, Überarbeitung der README | Gefunden und behoben wurden unter anderem das zu breite Auswahlfeld im Quiz bei 320px, ein zu schwacher Fokus-Rahmen in der Kopfzeile und verlorener Tastaturfokus im Quiz. |
 
 ## Persönlicher Rückblick
 
