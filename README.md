@@ -252,7 +252,15 @@ Umgesetzte Maßnahmen:
 
 ### Lorenz Siedler
 
-TODO: höchstens 200 Wörter – Was habe ich gelernt? Was würde ich beim nächsten Projekt anders machen?
+In diesem Semester habe ich viel über Frontend-Entwicklung gelernt, vom semantischen HTML in ESA 1 bis zur fertigen React-Anwendung. Dazu gehören Best Practices wie getrennte Logik und Oberfläche, wiederverwendbare Hooks und verständliche Fehlermeldungen.
+
+Besonders spannend war für mich, zum ersten Mal eine eigene Website zu hosten. Dabei habe ich gesehen, worauf man alles achten muss: API-Schlüssel dürfen nie in den Browser gelangen, Unterseiten müssen auch beim Neuladen funktionieren, und lokal läuft manches anders als online.
+
+Unser Wiki ist über drei Aufgaben gewachsen. So habe ich erlebt, welche Stolpersteine entstehen, wenn eine Website historisch wächst. Was von Anfang an sauber getrennt war, wie meine Suchlogik aus ESA 1, ließ sich leicht übernehmen. Die immer größere Artikeldatei führte dagegen zu Merge-Konflikten.
+
+KI-Werkzeuge haben mir geholfen, den Code besser zu verstehen, Verbesserungsmöglichkeiten zu erkennen und Stolpersteine früh zu sehen. Dabei habe ich so lange nachgefragt, bis ich die Lösungen es verstanden habe und selbst umsetzen konnte.
+
+Beim nächsten Projekt würde ich die Struktur von Beginn an auf Wachstum auslegen, früher deployen und automatisierte Tests für zentrale Funktionen wie Suche und Quiz-Bewertung schreiben.
 
 ### Phillip Münsch
 
