@@ -264,4 +264,12 @@ Beim nächsten Projekt würde ich die Struktur von Beginn an auf Wachstum ausleg
 
 ### Phillip Münsch
 
-TODO: höchstens 200 Wörter – Was habe ich gelernt? Was würde ich beim nächsten Projekt anders machen?
+Vor dem Semester konnte ich nur HTML, CSS und etwas JavaScript. Mein Fokus lag bis dahin vor allem bei Python und PowerShell. Frontend-Entwicklung war für mich großteils neu.
+
+Am meisten gelernt habe ich bei TypeScript und das Zusammenspiel mit Javascript. Zu Beginn ist Typescript sehr gewöhnungsbedürftig, allerdings wenn einmal der Grundgedanke verstanden ist, ist Typescript weitaus fehlerfreier. Die Verwendung von Github Copilot oder Claude Code zum unterstützten entwickeln war eine große Hilfe und die Verwendung von Github Copilot war mir recht neu.
+
+Interessant war auch der Deploy über Vercel. Bisher hatte ich immer mit nginx auf einer Linux Distribution deployed. 
+
+Aus den Einsendeaufgaben nehme ich vor allem die Themen Code Splitting mit und die Einbindung von API-Schlüssel, damit diese sicher aufbewahrt sind. 
+Für die nächsten Projekte nehme ich vor allem mit, dass zuerst die Struktur stehen muss, bevor die Entwicklung gestartet wird. 
+
